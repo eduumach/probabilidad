@@ -34,17 +34,14 @@ function App() {
   const [activeEventId, setActiveEventId] = useState(eventTypes[0].id)
 
   return (
-    <div className="min-h-svh bg-gradient-to-br from-neutral-50 to-neutral-100 p-4 dark:from-neutral-950 dark:to-neutral-900">
-      <div className="mx-auto max-w-5xl space-y-6 py-8">
-        <div className="text-center space-y-3">
-          <h1 className="text-5xl font-bold tracking-tight bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+    <div className="min-h-svh bg-background p-4 md:p-8">
+      <div className="mx-auto max-w-5xl space-y-8 py-8">
+        <div className="text-center space-y-4">
+          <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-foreground">
             Simulador de Probabilidade
           </h1>
-          <p className="text-lg text-neutral-600 dark:text-neutral-400">
+          <p className="text-base md:text-lg text-muted-foreground max-w-2xl mx-auto">
             Demonstre a Lei dos Grandes Números com eventos aleatórios
-          </p>
-          <p className="text-sm text-neutral-500 dark:text-neutral-500">
-            Quanto mais simulações você fizer, mais as probabilidades convergem para os valores esperados
           </p>
         </div>
 
@@ -68,21 +65,6 @@ function App() {
             </TabsContent>
           ))}
         </Tabs>
-
-        <div className="mt-8 rounded-lg border-2 border-dashed border-neutral-300 bg-white p-6 dark:border-neutral-700 dark:bg-neutral-800">
-          <h2 className="text-xl font-bold mb-3">Como adicionar novos eventos:</h2>
-          <ol className="list-decimal list-inside space-y-2 text-sm text-neutral-700 dark:text-neutral-300">
-            <li>
-              Adicione um novo objeto ao array <code className="bg-neutral-100 px-2 py-1 rounded dark:bg-neutral-900">eventTypes</code> em <code className="bg-neutral-100 px-2 py-1 rounded dark:bg-neutral-900">App.tsx</code>
-            </li>
-            <li>
-              Defina os <code className="bg-neutral-100 px-2 py-1 rounded dark:bg-neutral-900">outcomes</code> (resultados possíveis) e as <code className="bg-neutral-100 px-2 py-1 rounded dark:bg-neutral-900">expectedProbability</code> (probabilidades esperadas)
-            </li>
-            <li>
-              O componente <code className="bg-neutral-100 px-2 py-1 rounded dark:bg-neutral-900">EventSimulator</code> cuida de toda a lógica e animação automaticamente!
-            </li>
-          </ol>
-        </div>
       </div>
     </div>
   )

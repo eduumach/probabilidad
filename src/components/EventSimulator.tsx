@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react"
+import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Progress } from "@/components/ui/progress"
@@ -30,7 +30,6 @@ export function EventSimulator({ event }: EventSimulatorProps) {
   })
   const [isAnimating, setIsAnimating] = useState(false)
   const [currentResult, setCurrentResult] = useState<string>()
-  const [simulationSpeed, setSimulationSpeed] = useState(50)
 
   const runSimulation = async (times: number) => {
     setIsAnimating(true)
@@ -80,8 +79,8 @@ export function EventSimulator({ event }: EventSimulatorProps) {
 
   return (
     <div className="space-y-6">
-      <Card className="overflow-hidden">
-        <CardHeader className="bg-gradient-to-r from-blue-50 to-purple-50 dark:from-blue-950 dark:to-purple-950">
+      <Card className="overflow-hidden border-2">
+        <CardHeader className="bg-muted/50">
           <CardTitle className="flex items-center gap-2">
             {event.icon}
             {event.name}
@@ -165,11 +164,11 @@ export function EventSimulator({ event }: EventSimulatorProps) {
             </Button>
           </div>
 
-          <div className="rounded-lg border-2 border-dashed border-blue-200 bg-blue-50 p-4 dark:border-blue-800 dark:bg-blue-950">
-            <div className="text-sm font-medium text-blue-700 dark:text-blue-300">
+          <div className="rounded-lg border-2 border-dashed border-primary/20 bg-primary/5 p-4">
+            <div className="text-sm font-medium text-muted-foreground">
               Total de Eventos Simulados
             </div>
-            <div className="text-4xl font-bold text-blue-900 dark:text-blue-100">
+            <div className="text-4xl font-bold text-foreground">
               {results.total.toLocaleString()}
             </div>
           </div>
@@ -193,24 +192,24 @@ export function EventSimulator({ event }: EventSimulatorProps) {
             return (
               <div
                 key={outcome}
-                className="space-y-2 rounded-lg border p-4 transition-all hover:border-blue-300 hover:shadow-md dark:hover:border-blue-700"
+                className="space-y-2 rounded-lg border-2 border-border bg-card p-4 transition-all hover:border-primary/50 hover:shadow-md"
               >
                 <div className="flex items-center justify-between">
-                  <div className="text-xl font-bold">{outcome}</div>
+                  <div className="text-xl font-bold text-foreground">{outcome}</div>
                   <div className="flex items-center gap-4 text-sm">
-                    <div className="text-neutral-600 dark:text-neutral-400">
+                    <div className="text-muted-foreground">
                       {count.toLocaleString()} vezes
                     </div>
-                    <div className="font-mono text-lg font-bold">
+                    <div className="font-mono text-lg font-bold text-foreground">
                       {percentage.toFixed(2)}%
                     </div>
                     <div
                       className={`rounded-full px-2 py-1 font-mono text-xs font-bold ${
                         Math.abs(diff) < 1
-                          ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-300"
+                          ? "bg-chart-2/20 text-chart-2"
                           : Math.abs(diff) < 5
-                          ? "bg-yellow-100 text-yellow-700 dark:bg-yellow-950 dark:text-yellow-300"
-                          : "bg-red-100 text-red-700 dark:bg-red-950 dark:text-red-300"
+                          ? "bg-chart-5/20 text-chart-5"
+                          : "bg-destructive/20 text-destructive"
                       }`}
                     >
                       {diff > 0 ? "+" : ""}
@@ -221,17 +220,17 @@ export function EventSimulator({ event }: EventSimulatorProps) {
                 <div className="relative">
                   <Progress value={percentage} className="h-4" />
                   <div
-                    className="absolute top-0 h-4 w-1 bg-red-500 opacity-50"
+                    className="absolute top-0 h-4 w-1 bg-destructive opacity-70"
                     style={{ left: `${expected}%` }}
                     title={`Esperado: ${expected}%`}
                   />
                 </div>
                 <div className="flex items-center justify-between text-xs">
-                  <span className="text-neutral-500 dark:text-neutral-500">
+                  <span className="text-muted-foreground">
                     Esperado: {expected.toFixed(2)}%
                   </span>
-                  <span className="text-neutral-400 dark:text-neutral-600">
-                    (linha vermelha = valor esperado)
+                  <span className="text-muted-foreground/70">
+                    (linha = valor esperado)
                   </span>
                 </div>
               </div>
@@ -244,52 +243,37 @@ export function EventSimulator({ event }: EventSimulatorProps) {
         <Card
           className={`border-2 transition-all ${
             results.total >= 1000
-              ? "border-green-300 bg-gradient-to-br from-green-50 to-emerald-50 dark:border-green-700 dark:from-green-950 dark:to-emerald-950"
+              ? "border-chart-2/30 bg-chart-2/10"
               : results.total >= 100
-              ? "border-yellow-300 bg-gradient-to-br from-yellow-50 to-amber-50 dark:border-yellow-700 dark:from-yellow-950 dark:to-amber-950"
-              : "border-orange-300 bg-gradient-to-br from-orange-50 to-red-50 dark:border-orange-700 dark:from-orange-950 dark:to-red-950"
+              ? "border-chart-5/30 bg-chart-5/10"
+              : "border-chart-1/30 bg-chart-1/10"
           }`}
         >
           <CardHeader>
-            <CardTitle
-              className={
-                results.total >= 1000
-                  ? "text-green-900 dark:text-green-100"
-                  : results.total >= 100
-                  ? "text-yellow-900 dark:text-yellow-100"
-                  : "text-orange-900 dark:text-orange-100"
-              }
-            >
+            <CardTitle className="text-foreground">
               {results.total >= 1000 ? "✓ " : results.total >= 100 ? "↗ " : "⚠ "}
               Lei dos Grandes Números
             </CardTitle>
           </CardHeader>
-          <CardContent
-            className={`text-sm ${
-              results.total >= 1000
-                ? "text-green-800 dark:text-green-200"
-                : results.total >= 100
-                ? "text-yellow-800 dark:text-yellow-200"
-                : "text-orange-800 dark:text-orange-200"
-            }`}
-          >
+          <CardContent className="text-sm text-muted-foreground">
             {results.total < 100 ? (
               <p>
-                <strong>Fase Inicial:</strong> Com apenas {results.total} eventos, as
-                probabilidades podem variar bastante. Execute mais simulações para ver a
-                convergência!
+                <strong className="text-foreground">Fase Inicial:</strong> Com apenas{" "}
+                {results.total} eventos, as probabilidades podem variar bastante. Execute mais
+                simulações para ver a convergência!
               </p>
             ) : results.total < 1000 ? (
               <p>
-                <strong>Convergindo:</strong> Com {results.total.toLocaleString()} eventos, as
-                probabilidades já começam a convergir para os valores esperados. Continue
-                simulando!
+                <strong className="text-foreground">Convergindo:</strong> Com{" "}
+                {results.total.toLocaleString()} eventos, as probabilidades já começam a
+                convergir para os valores esperados. Continue simulando!
               </p>
             ) : (
               <p>
-                <strong>Convergência Estabelecida:</strong> Com {results.total.toLocaleString()}{" "}
-                eventos, você pode observar claramente a Lei dos Grandes Números: as
-                probabilidades reais estão convergindo para os valores esperados!
+                <strong className="text-foreground">Convergência Estabelecida:</strong> Com{" "}
+                {results.total.toLocaleString()} eventos, você pode observar claramente a Lei dos
+                Grandes Números: as probabilidades reais estão convergindo para os valores
+                esperados!
               </p>
             )}
           </CardContent>

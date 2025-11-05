@@ -31,8 +31,8 @@ export function EventAnimation({ eventType, outcomes, isAnimating, finalResult }
       <div
         className={`relative flex h-32 w-32 items-center justify-center rounded-2xl border-4 shadow-2xl transition-all duration-100 ${
           isAnimating
-            ? "scale-110 border-blue-500 bg-blue-50 dark:border-blue-400 dark:bg-blue-950"
-            : "scale-100 border-neutral-300 bg-white dark:border-neutral-700 dark:bg-neutral-800"
+            ? "scale-110 border-primary bg-primary/10"
+            : "scale-100 border-border bg-card"
         }`}
         style={{
           transform: `rotateY(${isAnimating ? rotation : 0}deg) scale(${isAnimating ? 1.1 : 1})`,
@@ -43,16 +43,12 @@ export function EventAnimation({ eventType, outcomes, isAnimating, finalResult }
           <div className="flex flex-col items-center gap-2">
             <Coins
               className={`h-12 w-12 transition-colors ${
-                isAnimating
-                  ? "text-blue-600 dark:text-blue-400"
-                  : "text-neutral-700 dark:text-neutral-300"
+                isAnimating ? "text-primary" : "text-muted-foreground"
               }`}
             />
             <div
               className={`text-2xl font-bold ${
-                isAnimating
-                  ? "text-blue-700 dark:text-blue-300"
-                  : "text-neutral-900 dark:text-neutral-100"
+                isAnimating ? "text-primary" : "text-foreground"
               }`}
             >
               {currentOutcome}
@@ -62,16 +58,12 @@ export function EventAnimation({ eventType, outcomes, isAnimating, finalResult }
           <div className="flex flex-col items-center gap-2">
             <Dices
               className={`h-12 w-12 transition-colors ${
-                isAnimating
-                  ? "text-blue-600 dark:text-blue-400"
-                  : "text-neutral-700 dark:text-neutral-300"
+                isAnimating ? "text-primary" : "text-muted-foreground"
               }`}
             />
             <div
               className={`text-4xl font-bold ${
-                isAnimating
-                  ? "text-blue-700 dark:text-blue-300"
-                  : "text-neutral-900 dark:text-neutral-100"
+                isAnimating ? "text-primary" : "text-foreground"
               }`}
             >
               {currentOutcome}
@@ -82,7 +74,7 @@ export function EventAnimation({ eventType, outcomes, isAnimating, finalResult }
 
       {isAnimating && (
         <div className="absolute inset-0 flex items-center justify-center">
-          <div className="h-40 w-40 animate-ping rounded-full bg-blue-400 opacity-20" />
+          <div className="h-40 w-40 animate-ping rounded-full bg-primary opacity-20" />
         </div>
       )}
     </div>
