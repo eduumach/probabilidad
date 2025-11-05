@@ -154,6 +154,24 @@ export function EventSimulator({ event }: EventSimulatorProps) {
               10000x
             </Button>
             <Button
+              onClick={() => runSimulation(1000000)}
+              disabled={isAnimating}
+              size="sm"
+              variant="default"
+            >
+              <Play className="mr-2 h-4 w-4" />
+              1000000x
+            </Button>
+            <Button
+              onClick={() => runSimulation(100000000)}
+              disabled={isAnimating}
+              size="sm"
+              variant="default"
+            >
+              <Play className="mr-2 h-4 w-4" />
+              100000000x
+            </Button>
+            <Button
               onClick={reset}
               variant="outline"
               size="sm"
